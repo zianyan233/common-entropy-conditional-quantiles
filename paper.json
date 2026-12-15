@@ -2,5 +2,30 @@
   "title": "A Quantile Formula for Shannon Common Entropy in Random Triangle Models",
   "author": "Yuanhongde Wang",
   "status": "preprint",
-  "problem_source": {"venue": "NeurIPS 2020", "authors": "Kocaoglu, Shakkottai, Dimakis, Caramanis, Vishwanath", "locator": "Section 3, Conjecture 1, p. 6", "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf#page=6"}
+  "problem_source": {
+    "venue": "NeurIPS 2020",
+    "authors": "Kocaoglu, Shakkottai, Dimakis, Caramanis, Vishwanath",
+    "locator": "Section 3, Conjecture 1, p. 6",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf#page=6"
+  },
+  "problemSources": [
+    {
+      "label": "NeurIPS 2020 · Kocaoglu et al., §3, Conjecture 1, p. 6",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf#page=6"
+    }
+  ],
+  "date": "2026-12-15",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "zenodoDoi": "10.5281/zenodo.25217036",
+  "verification": "Refutes the uniform constant bound when the latent prior may grow in support; proves a conditional-quantile first-order formula and positive subclasses. Lean checks 18 finite and scalar declarations, not the full asymptotic proof.",
+  "aiDisclosure": "AI tools assisted research, drafting, and verification; internal review is not external peer review."
 }
