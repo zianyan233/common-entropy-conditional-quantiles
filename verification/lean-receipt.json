@@ -1,0 +1,89 @@
+{
+  "source": {
+    "TriangleEntropy": "e84c3592c09b217d37d9a89c235c8910e4220746ee55df301af631f5561745e1"
+  },
+  "rows": [
+    {
+      "name": "TriangleEntropy",
+      "rc": 0,
+      "elapsed": 5.771,
+      "rss_sample": 1418204,
+      "rss_child_highwater": 1418072,
+      "min_mem": 8395440,
+      "min_disk": [
+        6412244,
+        5103192
+      ],
+      "stdout_sha": "ab68f77049d6a0d61bb7daa08d7f30880022d4ba92a59a6eb59f00e46c45bce1",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "TriangleEntropy.laplace_majorant",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.tilt_ratio",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.bad_event",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.cell_bound",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.ent_tangent",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.latent_cost",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.large_marginal",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "TriangleEntropy.peel_product",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,0 +1,155 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Vanishing Shannon Common Entropy in Uniformly Random Triangle Models}
+\author{Yuanhongde Wang\\\href{https://orcid.org/0009-0002-0915-1481}{ORCID: 0009-0002-0915-1481}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kocaoglu et al.\ (NeurIPS 2020, Conjecture 1) propose that the Shannon
+common entropy of typical triangle or direct models is a constant fraction
+of the smaller observed entropy. The statement allows an arbitrary
+confounder prior. We refute the version with a uniform positive constant
+over confounder priors and support sizes. For two sequences of uniformly
+random triangle models, the common entropy tends to zero, while both
+observed entropies approach their maximum, with superpolynomially small
+exception probabilities. One sequence has all three support sizes equal;
+the other has confounder entropy logarithmic in the logarithm of the
+observed alphabet size. Neither sequence has bounded absolute confounder
+entropy.
+\end{abstract}
+
+\section{Source and model}
+Conjecture 1 in the proceedings paper~\cite{K} (p.~6, and p.~7 in its
+arXiv version) asks for a positive constant fraction of
+\(\min\{H(X),H(Y)\}\) as a high-probability lower bound on \(G_1(X,Y)\)
+in the uniform generative model, with an arbitrary prior on \(Z\).
+We disprove the claim with constants uniform over the prior and its
+support size. We do not assume that a different constant chosen separately
+for each fixed prior must be uniform.
+
+Use the triangle \(Z\to X,\ Z\to Y,\ X\to Y\) of Figure~1(b). Let \(X,Y\)
+take values in \([N]=\{1,\ldots,N\}\), and \(Z\) be uniform on \([k]\).
+By Definition~2 of~\cite{K}, draw simplex vectors
+\(A_z=p(X=\cdot\mid Z=z)\) and \(B_{zi}=p(Y=\cdot\mid Z=z,X=i)\)
+independently, each uniformly on the probability simplex on \([N]\).
+The observed joint probability matrix is
+\[
+ P_{ij}=\frac{1}{k}\sum_{z=1}^k A_{zi}B_{zij}.
+\]
+All entropies are in bits. By Definition~1 of~\cite{K},
+\(G_1(P)=\min H(W)\) over latent extensions of \(P\) in which \(X,Y\)
+are independent conditional on \(W\). The latent variable \(W\) is not
+required to be the generating confounder \(Z\).
+
+\begin{theorem}\label{thm:main}
+Let \(0<\delta<1\). With probability at least
+\(1-N^2\exp(-k\delta^2/8)\) in the triangle model above,
+\[
+ G_1(P)\le h_2(\delta)+\delta\log_2 N,\qquad
+ \min\{H(X),H(Y)\}\ge (1-\delta)\log_2 N,
+\]
+where \(h_2\) is binary entropy. In each sequence below, the two
+bounds give \(G_1(P)\to0\) on events of probability \(1-N^{-\omega(1)}\).
+\begin{enumerate}
+\item \textbf{Equal support sizes:}
+\(N=k=2^{4t}\), \(\delta=2^{-t}\), \(t\ge5\).
+An explicit upper bound on the failure probability is
+\(2^{8t}\exp(-2^{2t-3})\).
+\item \textbf{Small relative confounder entropy:}
+\(N=2^{2^t}\), \(k=2^{6t}\), \(\delta=2^{-2t}\), \(t\ge5\).
+Here \(H(Z)=6t=6\log_2\log_2N\), and an explicit upper bound on the
+failure probability is
+\(2^{2^{t+1}}\exp(-2^{2t-3})\le N^{-2}\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A coordinate \(A\) of a uniform simplex vector satisfies
+\(\Pr(A\ge x)=(1-x)^{N-1}\) for \(0\le x\le1\): translate and rescale
+the simplex cut out by that coordinate inequality. Integrating the tail
+gives \(\mathbb E A=1/N\) and
+\(\mathbb E A^2=2/(N(N+1))\).
+
+Fix \(i,j\). Put \(V_z=N^2A_{zi}B_{zij}\).
+The \(V_z\) are independent as \(z\) varies. They are nonnegative,
+have mean one, and have second moment \(4N^2/(N+1)^2\le4\).
+Set \(u=\delta/4\). For \(v\ge0\),
+\(\exp(-uv)\le 1-uv+u^2v^2/2\), so
+\(\mathbb E\exp(-uV_z)\le 1-u+2u^2\).
+By Markov's inequality,
+\[
+ \Pr(N^2P_{ij}<1-\delta)
+ \le \left[(1-u+2u^2)e^{u(1-\delta)}\right]^k
+ \le \left[\frac{1-u+2u^2}{1-u(1-\delta)}\right]^k
+ \le (1-\delta^2/8)^k .
+\]
+The last step uses that the positive denominator is at most one and
+exceeds the numerator by exactly \(\delta^2/8\).
+A union bound over all cells bounds the probability of the complement
+of the event
+\[
+ \mathcal E_\delta=\{ P_{ij}\ge(1-\delta)N^{-2}\ \text{for all }i,j\}
+\]
+by \(N^2\exp(-k\delta^2/8)\). No independence of cells is needed.
+
+On \(\mathcal E_\delta\), let \(U\) be the uniform law on \([N]\) and
+write \(P=(1-\delta)U\otimes U+\delta R\), where \(R\) is a probability
+matrix by entrywise nonnegativity and normalization. Introduce a latent
+state of mass \(1-\delta\) carrying \(U\otimes U\). For each positive
+row mass \(R_{i+}\), use a state of mass \(\delta R_{i+}\) carrying the
+product of a point mass at \(i\) and the row conditional law of \(R\).
+This is an exact conditional-independence extension. Its latent
+entropy is \(h_2(\delta)+\delta H(R_X)\le h_2(\delta)+\delta\log_2 N\).
+Entropy concavity gives \(H(X),H(Y)\ge(1-\delta)\log_2N\).
+
+For the two choices in the statement,
+\(k\delta^2/8=2^{2t-3}\). In both choices this grows faster than
+\(\ln N\); in the second it is at least \(4\ln N\) for \(t\ge5\).
+Also \(\delta\log_2 N\) is \(4t\,2^{-t}\) in the first and
+\(2^{-t}\) in the second. Since \(\delta\to0\), the asserted limits follow.
+\end{proof}
+
+In both sequences the probability of \(G_1(P)>\alpha\min\{H(X),H(Y)\}\)
+tends to zero for every fixed \(\alpha>0\), rather than tending to one.
+The convergence also holds in the following expectation sense:
+Using \(W=X\) on the exceptional event gives \(\mathbb E G_1(P)\to0\).
+The marginal bound yields \(\mathbb E\min\{H(X),H(Y)\}/\log_2 N\to1\).
+
+\paragraph{Scope and verification.}
+This argument uses the triangle family; it does not refute a direct-only
+claim, a fixed-\(k\) or fixed-prior claim, or a claim with a uniform bound
+on \(H(Z)\). In particular, Section~5.3's \(H(Z)\le1\) simulations are
+outside these examples even when the three alphabet sizes are equal.
+The identifiability assumptions and Rényi-zero statements in~\cite{K}
+are separate. The proof uses an exact finite mixture, not an approximation
+to the joint law or a numerical entropy minimization. Eight Lean 4 declarations check the scalar Laplace and cell bounds,
+entropy inequalities, and exact product peeling. They do not formalize
+Dirichlet sampling, independence, the union bound, or the asymptotic
+counterexample. An independent exact rational script checks finite
+instances of the simplex moments, concentration constants and product
+mixture; it does not prove the continuous sampling arguments.
+
+\paragraph{Disclosure.}
+AI tools assisted mathematical exploration, proof review, and preparation of
+this manuscript. Internal checks do not constitute external peer review.
+
+\begin{thebibliography}{1}
+\bibitem{K}
+M.~Kocaoglu, S.~Shakkottai, A.~G.~Dimakis, C.~Caramanis, and S.~Vishwanath.
+\emph{Applications of Common Entropy for Causal Inference}.
+Advances in Neural Information Processing Systems 33, 2020.
+\href{https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf}{Official proceedings};
+\href{https://arxiv.org/abs/1807.10399}{arXiv:1807.10399}.
+\end{thebibliography}
+\end{document}

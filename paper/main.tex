@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{A Quantile Formula for Shannon Common Entropy in Random Triangle Models}
+\author{Yuanhongde Wang\\\href{https://orcid.org/0009-0002-0915-1481}{ORCID: 0009-0002-0915-1481}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a uniform first-order formula for the Shannon common entropy of a uniformly generated triangle model with arbitrary deterministic finite confounder prior. It uses conditional lower quantiles of a weighted sum of scaled simplex coordinates, and applies without a bound on the aspect ratio of the observed alphabet sizes. The largest prior weights at logarithmic scales characterize when common entropy is negligible, when it approaches the smaller marginal entropy, and when a positive lower fraction holds with polynomial confidence. In particular, common entropy approaches the smaller marginal entropy for fixed confounder support, for the direct model, and for the one-bit confounder envelope used in the simulations of Kocaoglu et al.\ (NeurIPS 2020).
+\end{abstract}
+\section{Model and statements}
+We use the triangle \(Z\to X,\ Z\to Y,\ X\to Y\) in Figure~1(b) of~\cite{K}, and the uniform generative model of Definition~2. Put \(s=\min(m,n)\ge2\) for the alphabet sizes of \(X,Y\). Let \(p=(p_z)_{z=1}^k\) be the confounder prior. Draw \(A_z\) and \(B_{zi}\) independently and uniformly on the probability simplices of sizes \(m\) and \(n\), respectively, so that
+\[
+ P_{il}=\sum_z p_z A_{zi}B_{zil}.
+\]
+The reverse orientation follows by exchanging \(X,Y\). The direct model is the case \(k=1\). All logarithms are natural. The Shannon common entropy \(G(P)\) of Definition~1 in~\cite{K} is the minimum entropy of a mixing variable in a decomposition of \(P\) into product probability matrices. It need not be the entropy of the generating confounder. Let \(\pi_K\) be the sum of the largest \(K\) weights, using all weights for \(K>k\), and put \(R=G(P)/\min(H(X),H(Y))\).
+
+Let the \(U_z\) be independent with the law \(m\,\mathrm{Beta}(1,m-1)\), and the \(V_z\) independently have law \(n\,\mathrm{Beta}(1,n-1)\), independent of the \(U_z\). Put \(T=\sum_z p_z U_z\). For \(a>0\), let \(Q_U(a)\) denote the lower \(s^{-a}\)-quantile of \(\sum_z p_z U_z V_z\) conditional on \(U\). Define
+\[
+ \bar M(a)=\E\min(T,Q_U(a))\quad(a>0),\qquad \bar M(0)=1.
+\]
+Values at endpoints of the integral need not be continuous.
+
+\begin{theorem}\label{thm:formula}
+For each fixed \(0<\xi<1\), there are \(C_\xi,\gamma_\xi>0\) and \(s_\xi\) depending only on \(\xi\), such that for all \(s\ge s_\xi\), all \(m,n\) with minimum \(s\), and all deterministic finite priors \(p\),
+\[
+ \PP\!\left(\left|G(P)/\log s - 1+\int_0^1\bar M(a)\,da\right|>\xi\right)
+ \le C_\xi s^{-\gamma_\xi}.
+\]
+This is a first-order formula, not an additive \(o(1)\) estimate for \(G(P)\).
+\end{theorem}
+
+\begin{theorem}\label{thm:endpoint}
+Along any array with \(s\to\infty\) (priors may vary), the following hold:
+\begin{enumerate}
+\item \(R\to0\) in probability if and only if \(\pi_{\lfloor\log s\rfloor}\to0\).
+\item \(R\to1\) in probability if and only if \(\pi_{\lfloor c\log s\rfloor}\to1\) for every fixed \(c>0\).
+\item There exist fixed \(\alpha,\gamma>0\) and \(C<\infty\) such that \(\PP(R\le\alpha)\le Cs^{-\gamma}\) eventually if and only if \(\liminf\pi_{\lfloor\log s\rfloor}>0\). For a fixed positive lower bound on this prior mass one can choose the constants and the threshold independently of the array.
+\end{enumerate}
+If an envelope \(H(Z)\le h(s)\) satisfies \(h(s)=o(\log\log s)\), then for every fixed \(0<\alpha<1\), the bound \(\PP(R\le\alpha)\le Cs^{-\gamma}\) holds uniformly over the envelope beyond a threshold depending on \(\alpha,h\). The constants \(C,\gamma\) can be chosen in terms of \(\alpha\) alone. This includes \(H(Z)\le\log 2\) (one bit), fixed \(k\) (using \(h=\log k\)), and the direct model.
+\end{theorem}
+
+\section{Preliminary estimates}
+A uniform simplex vector consists of independent mean-one exponentials divided by their sum; changing variables to the sum and proportions gives Jacobian \(t^{d-1}\) in dimension \(d\). For a coordinate \(S\) on this simplex,
+\[
+ \PP(dS\le x)=1-(1-x/d)^{d-1}\quad(0\le x\le d),\qquad
+ \E(dS)^h\le h!\quad(h\in\mathbb N).
+\]
+The moment bound follows by integrating the beta density.
+
+Such vectors are negatively associated, meaning that increasing functions of disjoint coordinate sets have nonpositive covariance. Indeed, split into one function's coordinate set and its complement. Conditional on their total masses \(T_0,1-T_0\), the normalized vectors are independent, with laws independent of \(T_0\). The resulting expectations are respectively increasing and decreasing in \(T_0\); an independent copy of \(T_0\) shows the covariance is nonpositive. For independent concatenations, condition on one family, apply the inequality in the other, then apply it to the conditional expectations in the first. Applying increasing maps on disjoint sets also preserves the property by composition. In particular, expectations of products of nonnegative increasing functions of disjoint coordinate sets are at most the products of their expectations, by induction. See~\cite{JDP}.
+
+Set \(h=\lceil\log s\rceil\) and \(L=256h^2\). By convexity of the \(h\)-th power over the \(p_z\) and the two independent coordinate moments, \(\E(mnP_{il})^h\le(h!)^2\). For the total \(P\)-mass \(D\) on cells with \(mnP_{il}>L\), this implies
+\[
+ \E D\le L\,256^{-h},\qquad \PP(D>1/s)\le sL\,256^{-h}=O(s^{-3}).
+\]
+On \(D\le1/s\), delete those cells and normalize the remaining matrix; neither normalized marginal has an atom exceeding \(L/[s(1-D)]\). By entropy concavity and the maximum-entropy bound,
+\begin{equation}\label{eq:marg}
+ (1-D)\log\big(s(1-D)/L\big)\le \min(H(X),H(Y))\le\log s .
+\end{equation}
+
+Condition on \(A\). Write \(r_i=\sum_z p_z A_{zi}\), positive almost surely. For fixed \(i\), \(nP_{il}/r_i\) has mean one. Its conditional law is independent of \(l\), atomless, and has strictly increasing CDF on \((0,n)\): each summand of positive weight is atomless and gives positive mass to every open subinterval of its support, and sums of independent such variables have these properties on the sum of their support intervals. Let \(q_i(a)\) be its \(s^{-a}\)-quantile for \(a>0\), \(h_i(a)=\min(1,q_i(a))\), and \(h_i(0)=1\). Quantiles are jointly measurable as infima over rational thresholds using the conditional CDF. Put \(M(a)=\sum_i r_i h_i(a)\); this is nonincreasing and \(M(0)=1\). Markov's inequality gives \(q_i(a)\le1/(1-s^{-a})\), so
+\begin{equation}\label{eq:overshoot}
+ \sum_i r_i q_i(a)\le M(a)+\frac{s^{-a}}{1-s^{-a}}.
+\end{equation}
+
+\section{Matching lower and upper bounds}
+Fix \(d\ge3\), \(\Delta=1/d\), \(a_j=j\Delta\), and \(0<\varepsilon<1\).
+
+\paragraph{Lower bound.}
+For \(1\le j\le d-2\), write \(a=a_j\), \(t=1-a-\Delta\), \(J=\lfloor s^t\rfloor\). A matrix \(Q\le P\) formed from at most \(J\) nonnegative product terms can be written \(Q=BC\) with \(B\ge0\) of size \(m\times J\), total mass at most one, and \(C\) of size \(J\times n\) with probability rows, padding with zero columns of \(B\). Round \(B\) down with mesh \(\varepsilon/(8mJ)\), and \(C\) down with mesh \(\varepsilon/(8n)\), obtaining \(Q'\le Q\) and losing mass at most \(\varepsilon/4\): the first rounding costs at most \(\varepsilon/8\) because the rows of \(C\) have mass one, and the second costs at most \(\varepsilon/8\) by the bound on the mass of \(B\). Integer vectors of length \(u\) with nonnegative entries summing to at most \(8u/\varepsilon\) have at most \([e(1+8/\varepsilon)]^u\) possibilities by stars and bars. Applying this to \(B\) and each row of \(C\) bounds the size of the rounded set by
+\[
+ [e(1+8/\varepsilon)]^{J(m+n)}.
+\]
+
+For a fixed rounded matrix, conditional on \(A\), set \(I=\{(i,l):Q'_{il}> r_iq_i(a)/n\}\). If \(Q\le P\) has mass above \(M(a)+\varepsilon\), \eqref{eq:overshoot} shows that \(Q'\) places mass above \(\varepsilon/2\) on \(I\), for all sufficiently large \(s\) depending only on \(d,\varepsilon\). On \(D\le1/s\), heavy cells contribute at most \(1/s\) because \(Q'\le P\), and all remaining cells contribute mass at most \(L/(mn)\) each. Hence \(|I|\ge\varepsilon mn/(4L)\) for large \(s\). For any such fixed \(I\), domination of \(Q'\) requires \(P_{il}>r_iq_i(a)/n\) on \(I\). These increasing events depend on pairwise disjoint sets of simplex coordinates of \(B_{zi}\); independence of the simplex vectors and negative association within them hold conditional on \(A\). Thus their simultaneous probability is at most
+\[
+ (1-s^{-a})^{|I|}\le \exp\{-\varepsilon mn s^{-a}/(4L)\}.
+\]
+The probability estimate is conditional on \(A\) alone, not on the heavy-cell event. The union of all the rounded possibilities succeeds in ruling out oversized \(Q\) because
+\[
+ J(m+n)\le2mn s^{-a-\Delta}.
+\]
+More explicitly, for all sufficiently large \(s\) depending only on \(d,\varepsilon\), the unconditional failure probability, apart from \(D>1/s\), is at most the sum over \(j\) of \(\exp(-\varepsilon mn s^{-a_j}/(8L))\). This is smaller than any fixed inverse power of \(s\) eventually, uniformly in aspect ratio and prior.
+
+Consequently in every representation, the total weight of components with weight \(w\ge s^{-t_j}\), \(t_j=1-a_j-\Delta\), is at most \(M(a_j)+\varepsilon\). Indeed there are at most \(\lfloor s^{t_j}\rfloor\) such components. For the latent state \(W\) distributed by its weights \(w\), integrate the tail of \(-\log_s w_W\): the right sum on \(t=\Delta,\dots,(d-2)\Delta\) is a lower bound. This gives
+\begin{equation}\label{eq:lo}
+ G/\log s\ge\Delta\sum_{j=1}^{d-2}(1-M(a_j)-\varepsilon)
+ \ge 1-\int_0^1 M(a)\,da-2\Delta-\varepsilon .
+\end{equation}
+The last inequality bounds the integral of the nondecreasing \(1-M\) by its full right sum and removes the final two terms. The argument also bounds any countable decomposition of finite entropy.
+
+\paragraph{Upper bound.}
+Set \(b_{ij}=h_i(a_j)-h_i(a_{j+1})\) for \(1\le j<d\), and \(b_{id}=h_i(1)\). For each level \(j=1,\ldots,d\), divide the smaller axis into consecutive disjoint groups of size at most \(g_j=\lfloor s^{a_j-\Delta}\rfloor\), at most \(3s^{1-a_j+\Delta}\) groups. In each group retain the opposite-axis coordinates for which every cell in the resulting fiber satisfies \(P_{il}\ge r_i h_i(a_j)/n\). On the resulting rectangle place \(r_i b_{ij}/n\) per cell, a product matrix whether the grouped axis is the rows or the columns. The masks across levels need not nest. In a cell whose first active level is \(j_0\), the mass placed is no greater than the full suffix \(r_i\sum_{j\ge j_0}b_{ij}/n=r_i h_i(a_{j_0})/n\), which that cell passes. The total is therefore dominated by \(P\).
+
+Let \(m_j\) be the placed mass and \(B_j=\sum_i r_i b_{ij}\) be the planned mass. Each individual cell has conditional failure probability at most \(s^{-a_j}\), as \(h_i\le q_i\). The chance of losing a planned cell because of its fiber is at most \(g_j s^{-a_j}\le s^{-\Delta}\), by a union bound. Since \(\sum_j B_j\le1\), conditional expected overall mass loss is at most \(s^{-\Delta}\), so with failure at most \(s^{-\Delta/2}\) it is at most \(s^{-\Delta/2}\). Split the residual into at most \(s\) product terms on the smaller axis. Label the latent first by its layer or residual, then by the term within that layer. The chain rule and the cardinality of each layer give
+\begin{align}
+ G/\log s
+ &\le 1-\sum_j(a_j-\Delta)m_j+\frac{\log(3(d+1))}{\log s}\notag\\
+ &\le 1-\Delta\sum_{j=1}^d M(a_j)+\Delta+s^{-\Delta/2}
+         +\frac{\log(3(d+1))}{\log s}\notag\\
+ &\le 1-\int_0^1 M(a)\,da+2\Delta+s^{-\Delta/2}
+         +\frac{\log(3(d+1))}{\log s}.\label{eq:hi}
+\end{align}
+Here \(\sum_j a_j B_j=\Delta\sum_j M(a_j)\) by telescoping. The full right sum of \(M\) is below its integral by at most \(\Delta\). Every product matrix of positive mass is converted to a mixture term by normalizing both factors.
+
+\paragraph{Deterministic integral.}
+For fixed \(a\), \(r_i h_i(a)\) is the minimum of \(r_i\) and the conditional \(s^{-a}\)-quantile of \(\sum_z p_z A_{zi} nB_{zil}\). Coupling with identical simplex variables \(B\) shows this increases coordinatewise in the row of \(A\). Thus the row integrals of \(r_i h_i\) are negatively associated and bounded by \(r_i\). Their sum has variance at most \(\sum_i\E r_i^2\le2/m\) by the simplex second moment and convexity over \(p\). Exchangeability and scaling by \(m\) identify its expectation with \(\int_0^1\bar M(a)\,da\). For fixed \(0<\xi<1\), choose \(d\) with \(\Delta\le\xi/16\) and \(\varepsilon=\xi/8\). Increase \(s_\xi\) until the decaying terms in \eqref{eq:hi} are at most \(\xi/4\) and the estimates for \eqref{eq:lo} hold. Chebyshev at tolerance \(\xi/4\) then adds failure at most \(32/(m\xi^2)\). The combined failure bound is \(O_\xi(s^{-\Delta/2})\). This proves Theorem~\ref{thm:formula}.
+
+\section{Proof of the endpoint theorem}
+For head estimates, order weights decreasingly and fix \(0<b<1\), \(\eta>0\), and \(K\ge1\). Conditional on \(A\), at a given cell the \(K\) head simplex coordinates \(nB_{zil}\) are each at most \(b\) with probability at least \(1-e^{-b/2}\). If fewer than \(K\) prior entries exist this joint probability is still at least \((1-e^{-b/2})^K\). The conditional normalized tail has mean \(t_i=\sum_{z>K}p_z A_{zi}/r_i\); independently of the head, it is at most \((1+\eta)t_i\) with probability at least \(\eta/(1+\eta)\), including when \(t_i=0\). Whenever the product of these probability bounds exceeds \(s^{-a}\), the quantile satisfies \(q_i(a)\le b(1-t_i)+(1+\eta)t_i\), so
+\begin{equation}\label{eq:head}
+ M(a)\le b\pi_K+(1+\eta)(1-\pi_K).
+\end{equation}
+If \(\pi_{\lfloor\log s\rfloor}\ge c>0\), take \(K=\lfloor(\log s)/8\rfloor\), \(b=1/2\), and \(\eta=c/64\). For large \(s\), \(\pi_K\ge c/16\), and \(1-e^{-1/4}>1/5\); the product lower bound exceeds \(s^{-1/2}\). Then \(M(1/2)\le1-c/64\), giving \(1-\int_0^1 M\ge c/128\). The proof of \eqref{eq:lo} (choose a mesh and error depending only on \(c\)) gives a positive lower fraction with polynomially small failure.
+
+If \(\pi_{\lfloor c'\log s\rfloor}\to1\) for every \(c'>0\), fix arbitrarily small \(a,b>0\), take \(\eta=1\), then choose \(c'>0\) small enough that \((1-e^{-b/2})^{\lfloor c'\log s\rfloor}/2>s^{-a}\) eventually. Equation~\eqref{eq:head} then gives \(M(a)\le b+o(1)\), whence \(1-\int M\ge1-a-b-o(1)\). With \eqref{eq:lo} and \(R\le1\), this proves \(R\to1\); the inequality \(R\le1\) follows by taking the smaller-entropy observed variable as the latent. Moreover, when \(H(Z)\le h(s)=o(\log\log s)\),
+\[
+ 1-\pi_K\le \frac{h(s)}{\log(K+1)},
+\]
+as every nonzero weight in the tail is at most \(1/(K+1)\). To bound \(\PP(R\le\alpha)\), choose \(a,b,\Delta,\varepsilon\) using only the margin \(1-\alpha\), then choose a fixed tail tolerance so that the above integral lower bound and \eqref{eq:lo} exceed \(\alpha\). Take the threshold \(s\) large enough for this tail tolerance using the entropy envelope. This gives the claimed dependence of constants.
+
+For the needed upper estimates, at a single cell write \(W_z=mnA_{zi}B_{zil}\). These variables are independent in \(z\), with mean one and second moment at most four. For \(u\ge0\),
+\(\E e^{-uW_z}\le e^{-u+2u^2}\) by the quadratic upper bound for \(e^{-uW_z}\).
+Let \(K=\lfloor\log s\rfloor\), \(\pi=\pi_K\). The tail sum of squared weights is at most \(\pi/K\), because an individual tail weight is at most \(\pi/K\). Ignoring the nonnegative contribution of head weights and tilting the tail at \(xK/(4\pi)\) gives
+\begin{equation}\label{eq:light}
+ \PP(mnP_{il}<1-\pi-x)\le e^{-x^2 K/(8\pi)} .
+\end{equation}
+If \(\pi\to0\), use \(x=\sqrt{80\pi}\). For large \(s\) the lower threshold is positive and tends to one, and the failure probability is at most \(s^{-5}\).
+
+For the other direction, suppose \(K=\lfloor c\log s\rfloor\) and \(1-\pi_K\ge\eta>0\) along a subsequence. For any scaled simplex coordinate \(dS\), \(\PP(dS\le v)\le v\) for \(0\le v\le1\). Hence, by splitting when \(W_z\le\lambda^{-1/2}\) and applying a union bound to its two factors, \(\E e^{-\lambda W_z}\le2\lambda^{-1/4}+e^{-\sqrt{\lambda}}\) for \(\lambda\ge1\). Choose \(D_0\ge20/(c\eta)\), then \(\lambda\) so large that this is at most \(e^{-D_0}\) and \(D_0/(2\lambda)<1\). For \(z>K\) we have \(Kp_z\le1\); concavity of the power \(Kp_z\) yields \(\E e^{-\lambda Kp_z W_z}\le e^{-D_0 Kp_z}\), trivially also for \(p_z=0\). Tilting the tail,
+\begin{equation}\label{eq:tail}
+ \PP(mnP_{il}<\eta D_0/(2\lambda))\le e^{-D_0 K\eta/2}\le s^{-5}
+\end{equation}
+for large \(s\), with thresholds uniform once \(c,\eta\) are fixed.
+
+In either case let \(b_s\) be the positive per-cell lower threshold from \eqref{eq:light} or \eqref{eq:tail}. A fiber of the \(s\)-cell axis is bad if at least one cell is below \(b_s/(mn)\). Its bad probability is at most \(s^{-4}\), so with failure at most \(s^{-3}\) the fraction of bad fibers is at most \(1/s\), by Markov. Placing \(b_s/(mn)\) per cell on all good fibers yields one product term of mass at least \((1-1/s)b_s\). Split the residue into at most \(s\) product terms along the smaller axis to obtain
+\[
+ G\le \log 2+\big(1-(1-1/s)b_s\big)\log s.
+\]
+By \eqref{eq:marg}, the first case implies \(R\to0\), and the second bounds \(R\) away from one with polynomially small failure on the subsequence. Combining with the head estimates on subsequences proves all three equivalences.
+
+\paragraph{Scope.}
+The uniform arbitrary-prior lower fraction in the literal reading of Conjecture~1 of~\cite{K} fails when the logarithmic head mass vanishes. The fixed-support and one-bit cases are positive. We do not infer guarantees for a fitted causal discovery algorithm, the probability of recovering a generating latent variable, or Rényi orders other than one.
+
+\paragraph{Verification and disclosure.}
+The quantile formula and endpoint deductions are mathematical proofs in this manuscript. Ten Lean 4 declarations check the finite packing, downward rounding, violation count, and entropy mesh arguments. The quantile formula, continuous probability model, and concentration are not formalized. Exact rational tests independently check finite packing and rounding instances. AI tools assisted exploration, proof review, and preparation; these internal checks are not external peer review.
+
+\begin{thebibliography}{2}
+\bibitem{K} M.~Kocaoglu, S.~Shakkottai, A.~G.~Dimakis, C.~Caramanis, and S.~Vishwanath.
+\emph{Applications of Common Entropy for Causal Inference}. NeurIPS 2020.
+\href{https://proceedings.neurips.cc/paper_files/paper/2020/file/cae7115f44837c806c9b23ed00a1a28a-Paper.pdf}{Proceedings},
+Definitions 1--2, Conjecture 1 and Section~5.3.
+\bibitem{JDP} K.~Joag-Dev and F.~Proschan. Negative association of random variables, with applications.
+\emph{Annals of Statistics}, 11(1):286--295, 1983.
+\href{https://doi.org/10.1214/aos/1176346079}{DOI}.
+\end{thebibliography}
+\end{document}

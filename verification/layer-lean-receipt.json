@@ -1,0 +1,105 @@
+{
+  "source": {
+    "CommonEntropyLayers": "1abc13a1e15a623894f9e63b5224c596c453430d6c6c3cf834aa345e716f7975"
+  },
+  "rows": [
+    {
+      "name": "CommonEntropyLayers",
+      "rc": 0,
+      "elapsed": 4.867,
+      "rss_sample": 1394860,
+      "rss_child_highwater": 1405212,
+      "min_mem": 8391892,
+      "min_disk": [
+        6408692,
+        5103192
+      ],
+      "stdout_sha": "6b4d10d0c146f9ba45fa3495ee27d494276bdbbef3c810222f17026accba357d",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "CommonEntropyLayers.packing_dominated",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.suffix_count",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.packing_savings",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.product_mass",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.rounded_entries",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.downward_net_loss",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.violation_count",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.heavy_count",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.light_count",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "CommonEntropyLayers.entropy_mesh",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

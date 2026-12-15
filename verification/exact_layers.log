@@ -1,0 +1,2 @@
+PASS 1458 rectangular tables; 2550 nonnested cell traces; 4913 orthants; 896 roundings
+PASS 24 exact endpoint-prior checks
